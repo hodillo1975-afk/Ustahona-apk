@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>Уста Абдулборий ҳисоби</title>
+<style>
+:root{--green:#173f35;--mint:#e8f2ed;--bg:#f4f6f4;--ink:#17231e;--muted:#68766f;--line:#dce4df;--white:#fff;--red:#a83232}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--green);color:white;padding:18px 16px 16px;position:sticky;top:0;z-index:5}
+header h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#d7e7df;font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#fff;position:sticky;top:75px;z-index:4;border-bottom:1px solid var(--line)}
+nav button{border:0;border-radius:10px;padding:10px 12px;background:#edf1ee;color:#294238;white-space:nowrap;font-weight:600}
+nav button.active{background:var(--green);color:white}
+main{max-width:760px;margin:auto;padding:14px}
+.page{display:none}.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.metric small{display:block;color:var(--muted);font-size:13px}.metric strong{display:block;font-size:21px;margin-top:5px}
+h2{font-size:19px;margin:4px 0 12px}h3{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd7d0;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 15px;font-weight:700;width:100%;margin-top:12px}
+button.secondary{background:var(--mint);color:var(--green);border:0;border-radius:9px;padding:9px 11px;font-weight:650}
+button.danger{background:#faeaea;color:var(--red);border:0;border-radius:9px;padding:8px 10px}
+.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}
+.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.item strong{display:block}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.amount{font-weight:750;white-space:nowrap}.empty{color:var(--muted);text-align:center;padding:22px 8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.note{background:#fff8e6;border:1px solid #f1dfaa;padding:11px;border-radius:10px;color:#66501c;font-size:13px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+.hidden{display:none!important}
+@media(max-width:420px){main{padding:10px}.cards{gap:8px}.metric strong{font-size:18px}.row{gap:8px}}
+</style>
+</head>
+<body>
+<header><h1>Уста Абдулборий ҳисоби</h1><p>Ёғоч зинапоя буюртмалари ва харажатлар ҳисоби</p></header>
+<nav id="tabs">
+<button class="active" data-page="home">Бош саҳифа</button>
+<button data-page="orders">Буюртмалар</button>
+<button data-page="costs">Харажатлар</button>
+<button data-page="workers">Ишчилар</button>
+<button data-page="report">Ҳисобот</button>
+<button data-page="backup">Сақлаш</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="cards">
+<div class="card metric"><small>Жами тушум</small><strong id="mIncome">0 сўм</strong></div>
+<div class="card metric"><small>Жами харажат</small><strong id="mExpense">0 сўм</strong></div>
+<div class="card metric"><small>Қолган пул (тахминий)</small><strong id="mBalance">0 сўм</strong></div>
+<div class="card metric"><small>Очиқ буюртмалар</small><strong id="mOrders">0</strong></div>
+</div>
+<div class="panel"><h3>Тезкор киритиш</h3><div class="row">
+<button class="secondary" onclick="go('orders')">＋ Буюртма қўшиш</button>
+<button class="secondary" onclick="go('costs')">＋ Харажат киритиш</button></div></div>
+<div class="note">Маълумотлар шу телефонда сақланади. Телефон алмаштиришдан олдин «Сақлаш» бўлимидан нусха олинг.</div>
+</section>
+
+<section id="orders" class="page">
+<h2>Буюртмалар</h2>
+<div class="panel">
+<h3>Янги буюртма</h3>
+<input id="oName" placeholder="Мижоз исми / телефон рақами">
+<input id="oDesc" placeholder="Масалан: 2 қаватли ёғоч зинапоя">
+<div class="row"><div><label>Келишилган нарх (сўм)</label><input id="oPrice" type="number" min="0" inputmode="numeric" placeholder="0"></div><div><label>Олинган аванс (сўм)</label><input id="oPaid" type="number" min="0" inputmode="numeric" placeholder="0"></div></div>
+<label>Тугатиш муддати (сроги)</label><input id="oDeadline" type="date">
+<button class="primary" onclick="addOrder()">Буюртмани сақлаш</button>
+</div>
+<div class="panel"><h3>Буюртмалар рўйхати</h3><div id="orderList"></div></div>
+</section>
+
+<section id="costs" class="page">
+<h2>Кирим ва харажатлар</h2>
+<div class="panel">
+<h3>Янги ёзув</h3>
+<label>Тури</label><select id="cType"><option value="expense">Харажат</option><option value="income">Қўшимча тушум</option></select>
+<label>Харажат тури</label><select id="cCat"></select>
+<div class="row" style="margin-top:8px"><div><input id="newCat" placeholder="Янги харажат тури"></div><div><button type="button" class="secondary" style="width:100%;height:100%" onclick="addCategory()">＋ Тур қўшиш</button></div></div>
+<div id="workerPickWrap" class="hidden"><label>Иш ҳақи кимга берилди?</label><select id="cWorker"><option value="">Ишчини танланг</option></select></div>
+<label>Изоҳ</label><input id="cDesc" placeholder="Нима учун тўланди?">
+<div class="row"><div><label>Сумма (сўм)</label><input id="cAmount" type="number" min="0" inputmode="numeric" placeholder="0"></div><div><label>Сана</label><input id="cDate" type="date"></div></div>
+<label>Қайси буюртмага тегишли? (ихтиёрий)</label><select id="cOrder"><option value="">Умумий харажат</option></select>
+<button class="primary" onclick="addCost()">Ёзувни сақлаш</button>
+</div>
+<div class="panel"><h3>Кирим-чиқим тарихи</h3><div id="costList"></div></div>
+</section>
+
+<section id="workers" class="page">
+<h2>Ишчилар</h2>
+<div class="panel">
+<h3>Ишчи қўшиш</h3>
+<input id="wName" placeholder="Ишчи исми">
+<div class="row"><div><label>Келишилган ҳақ (сўм)</label><input id="wPay" type="number" min="0" inputmode="numeric" placeholder="Масалан: 300000"></div><div><label>Тўлангани (сўм)</label><input id="wPaid" type="number" min="0" inputmode="numeric" placeholder="0"></div></div>
+<button class="primary" onclick="addWorker()">Ишчини сақлаш</button>
+</div>
+<div class="panel"><h3>Ишчилар рўйхати</h3><div id="workerList"></div></div>
+</section>
+
+<section id="report" class="page">
+<h2>Ҳисобот</h2>
+<div class="panel">
+<label>Ҳисобот ойи</label><input id="rMonth" type="month">
+<div id="reportBody"></div>
+</div>
+<div class="note">«Қолган пул» — киритилган тушумлардан киритилган харажатлар айирмаси. Ҳали тўланмаган буюртма пули автоматик тушумга қўшилмайди.</div>
+</section>
+
+<section id="backup" class="page">
+<h2>Маълумотларни сақлаш</h2>
+<div class="panel">
+<h3>Нусха олиш</h3><p class="sub">Барча буюртма ва харажатларни файл қилиб сақлаб қўйинг.</p>
+<button class="primary" onclick="backup()">Нусха файлини юклаб олиш</button>
+</div>
+<div class="panel">
+<h3>Нусхани тиклаш</h3><p class="sub">Аввал олинган нусха файлини танланг. Жорий маълумотлар алмаштирилади.</p>
+<input type="file" id="restoreFile" accept=".json,application/json">
+<button class="primary" onclick="restore()">Нусхадан тиклаш</button>
+</div>
+<div class="panel">
+<h3>Маълумотларни тозалаш</h3><button class="danger" onclick="wipe()">Ҳамма маълумотни ўчириш</button>
+</div>
+</section>
+<footer>Уста Абдулборий ҳисоби · Интернетсиз ишлаш учун</footer>
+</main>
+<script>
+const KEY='ustaxona_hisobi_v1';
+const DEFAULT_CATS=['Ёғоч ва материал','Лак, бўёқ ва елим','Темир ва фурнитура','Ишчилар овқати','Ижара','Электр, газ, сув','Иш ҳақи','Транспорт / етказиб бериш','Асбоб-ускуна таъмири','Бошқа харажат'];
+let db={orders:[],costs:[],workers:[],categories:[...DEFAULT_CATS]};
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const money=n=>new Intl.NumberFormat('uz-UZ').format(Math.round(n||0))+' сўм';
+const today=()=>new Date().toISOString().slice(0,10);
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x)db={...db,...x};if(!Array.isArray(db.categories))db.categories=[...DEFAULT_CATS];db.categories=[...new Set([...DEFAULT_CATS,...db.categories])]}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='report')renderReport()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function addOrder(){let name=$('oName').value.trim(),desc=$('oDesc').value.trim(),price=num('oPrice'),paid=num('oPaid'),deadline=$('oDeadline').value;if(!name||!desc||!price||!deadline){alert('Мижоз, буюртма номи, нарх ва тугатиш муддатини киритинг.');return}
+const id=Date.now();db.orders.unshift({id,name,desc,price,paid,deadline,date:deadline,done:false});if(paid>0)db.costs.unshift({id:id+1,type:'income',cat:'Буюртма аванси',desc:name+' — '+desc,amount:paid,date:today(),orderId:String(id)});$('oName').value=$('oDesc').value=$('oPrice').value=$('oPaid').value='';$('oDeadline').value=today();save()}
+function addCategory(){let name=$('newCat').value.trim();if(!name){alert('Янги харажат тури номини ёзинг.');return}if(db.categories.some(x=>x.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Бу харажат тури аввал қўшилган.');return}db.categories.push(name);$('newCat').value='';save()}
+function addCost(){let amount=num('cAmount'),cat=$('cCat').value,workerId=cat==='Иш ҳақи'?Number($('cWorker').value)||0:0;if(!amount){alert('Суммани киритинг.');return}if(cat==='Иш ҳақи'&&!workerId){alert('Иш ҳақи кимга берилганини танланг.');return}let w=db.workers.find(x=>x.id===workerId);let desc=$('cDesc').value.trim();if(w)desc=(desc?desc+' · ':'')+w.name+'га иш ҳақи';db.costs.unshift({id:Date.now(),type:cat==='Иш ҳақи'?'expense':$('cType').value,cat,workerId:workerId||null,workerName:w?w.name:'',desc,amount,date:$('cDate').value||today(),orderId:$('cOrder').value});$('cDesc').value=$('cAmount').value='';save()}
+function addWorker(){let name=$('wName').value.trim();if(!name){alert('Ишчи исмини киритинг.');return}let id=Date.now(),paid=num('wPaid');db.workers.push({id,name,pay:num('wPay'),paid:0});if(paid>0)db.costs.unshift({id:id+1,type:'expense',cat:'Иш ҳақи',workerId:id,workerName:name,desc:name+'га аввалдан берилган иш ҳақи',amount:paid,date:today(),orderId:''});$('wName').value=$('wPay').value=$('wPaid').value='';save()}
+function del(kind,id){if(confirm('Ўчиришни тасдиқлайсизми?')){db[kind]=db[kind].filter(x=>x.id!==id);save()}}
+function payOrder(id){let o=db.orders.find(x=>x.id===id);let v=prompt('Қўшимча тўлов суммаси (сўм):');if(v===null)return;let a=Math.max(0,Number(v)||0);if(!a)return;o.paid+=a;db.costs.unshift({id:Date.now(),type:'income',cat:'Буюртма тўлови',desc:o.name+' — '+o.desc,amount:a,date:today(),orderId:String(id)});save()}
+function toggleDone(id){let o=db.orders.find(x=>x.id===id);o.done=!o.done;save()}
+function render(){let income=db.costs.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+let expense=db.costs.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+$('mIncome').textContent=money(income);$('mExpense').textContent=money(expense);$('mBalance').textContent=money(income-expense);$('mOrders').textContent=db.orders.filter(o=>!o.done).length;
+$('orderList').innerHTML=db.orders.length?[...db.orders].sort((a,b)=>{let da=a.deadline||'9999-12-31',dbb=b.deadline||'9999-12-31';return da.localeCompare(dbb)}).map(o=>`<div class="item"><div class="itemtop"><div><strong>${esc(o.name)} · ${esc(o.desc)}</strong><div class="sub">Тугатиш муддати: ${esc(o.deadline||'Муддат белгиланмаган')} · ${o.done?'Тугалланган':'Жараёнда'}</div></div><span class="amount">${money(o.price)}</span></div><div class="sub">Аванс/тўлов: ${money(o.paid)} · Қолдиқ: ${money(Math.max(0,o.price-o.paid))}</div><div class="actions"><button class="secondary" onclick="payOrder(${o.id})">Тўлов қўшиш</button><button class="secondary" onclick="toggleDone(${o.id})">${o.done?'Очиқ қилиш':'Тугалланди'}</button><button class="danger" onclick="del('orders',${o.id})">Ўчириш</button></div></div>`).join(''):'<div class="empty">Ҳали буюртма йўқ</div>';
+$('costList').innerHTML=db.costs.length?db.costs.map(c=>`<div class="item"><div class="itemtop"><div><strong>${c.type==='income'?'Кирим':'Чиқим'} · ${esc(c.cat)}</strong><div class="sub">${c.date} · ${esc(c.desc||'Изоҳ йўқ')}${c.workerName?' · Ишчи: '+esc(c.workerName):''}</div></div><span class="amount">${c.type==='income'?'+':'−'} ${money(c.amount)}</span></div><div class="actions"><button class="danger" onclick="del('costs',${c.id})">Ўчириш</button></div></div>`).join(''):'<div class="empty">Ҳали ёзув йўқ</div>';
+$('workerList').innerHTML=db.workers.length?db.workers.map(w=>{let paid=(Number(w.paid)||0)+db.costs.filter(c=>c.type==='expense'&&c.cat==='Иш ҳақи'&&Number(c.workerId)===Number(w.id)).reduce((s,c)=>s+c.amount,0);return `<div class="item"><div class="itemtop"><div><strong>${esc(w.name)}</strong><div class="sub">Келишилган: ${money(w.pay)} · Тўланган: ${money(paid)} · Қолдиқ: ${money(Math.max(0,w.pay-paid))}</div></div><button class="danger" onclick="del('workers',${w.id})">Ўчириш</button></div><div class="actions"><button class="secondary" onclick="workerPaid(${w.id})">Тўлов киритиш</button></div></div>`}).join(''):'<div class="empty">Ҳали ишчи қўшилмаган</div>';
+$('cCat').innerHTML=db.categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');$('workerPickWrap').classList.toggle('hidden',$('cCat').value!=='Иш ҳақи');$('cOrder').innerHTML='<option value="">Умумий харажат</option>'+db.orders.map(o=>`<option value="${o.id}">${esc(o.name)} — ${esc(o.desc)}</option>`).join('');
+$('cWorker').innerHTML='<option value="">Ишчини танланг</option>'+db.workers.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');
+}
+function workerPaid(id){let w=db.workers.find(x=>x.id===id);let v=prompt(w.name+'га берилган иш ҳақи (сўм):');if(v===null)return;let a=Math.max(0,Number(v)||0);if(!a)return;db.costs.unshift({id:Date.now(),type:'expense',cat:'Иш ҳақи',workerId:w.id,workerName:w.name,desc:w.name+'га иш ҳақи',amount:a,date:today(),orderId:''});save()}
+function renderReport(){let m=$('rMonth').value||today().slice(0,7);let list=db.costs.filter(x=>x.date&&x.date.slice(0,7)===m);let inc=list.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);let exp=list.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);let cats={};list.filter(x=>x.type==='expense').forEach(x=>cats[x.cat]=(cats[x.cat]||0)+x.amount);$('reportBody').innerHTML=`<div class="cards" style="margin-top:12px"><div class="card metric"><small>Ойлик кирим</small><strong>${money(inc)}</strong></div><div class="card metric"><small>Ойлик харажат</small><strong>${money(exp)}</strong></div><div class="card metric"><small>Фарқ</small><strong>${money(inc-exp)}</strong></div><div class="card metric"><small>Ёзувлар</small><strong>${list.length}</strong></div></div><h3>Харажатлар таркиби</h3>${Object.keys(cats).length?Object.entries(cats).map(([k,v])=>`<div class="item itemtop"><strong>${esc(k)}</strong><span class="amount">${money(v)}</span></div>`).join(''):'<div class="empty">Бу ойда харажат киритилмаган</div>'}`}
+function backup(){
+let data=JSON.stringify(db,null,2);
+if(window.Android && typeof window.Android.saveBackup==='function'){window.Android.saveBackup(data);return}
+let blob=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ustaxona_nusxa_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)
+}
+function restore(){let f=$('restoreFile').files[0];if(!f){alert('Аввал нусха файлини танланг.');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.orders||!x.costs||!x.workers)throw 0;if(confirm('Жорий маълумотлар ўрнига нусха тиклансинми?')){db=x;save();alert('Нусха тикланди.')}}catch(e){alert('Файл нотўғри ёки бузилган.')}};r.readAsText(f)}
+function wipe(){if(confirm('Ҳамма маълумот ўчирилади. Давом этасизми?')){db={orders:[],costs:[],workers:[],categories:[...DEFAULT_CATS]};save()}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('oDeadline').value=$('cDate').value=today();$('rMonth').value=today().slice(0,7);$('rMonth').onchange=renderReport;
+$('cCat').onchange=()=> $('workerPickWrap').classList.toggle('hidden',$('cCat').value!=='Иш ҳақи');
+load();render();
+</script>
+</body></html>
